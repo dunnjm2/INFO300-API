@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Leaderboard</title>
+</head>
+<body>
+
+  <h1>Leaderboard Tracker</h1>
+
+  <input type="text" id="name" placeholder="Enter name">
+  <input type="number" id="score" placeholder="Enter score">
+  <button onclick="submitScore()">Submit</button>
+
+  <h2>Top 3 Leaders</h2>
+  <pre id="leaderboard">No leaders yet.</pre>
+
+  <script>
+    const ipAddressAndPort = "http://localhost:8080";
+
+    function submitScore() {
+      const name = document.getElementById("name").value;
+      const score = document.getElementById("score").value;
+
+      fetch(ipAddressAndPort + "/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name: name, score: score })
+      })
+      .then(response => response.json())
+      .then(data => {
+        alert(data.message); 
+        document.getElementById("leaderboard").textContent = data.Leaders;
+      })
+      .catch(error => {
+        console.error("Error:", error);
+      });
+    }
+  </script>
+
+</body>
+</html>
